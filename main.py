@@ -4,8 +4,8 @@
 Sleeve A (deep dip, all assets): z-score of log close vs SMA96 <= -2 while
 the absolute deviation stays inside a calm range; staged 20% buys, trailing
 exit. Sleeve D (scalp, RAY only): RSI32 dip in a low-volatility regime with
-an equity lockout; single 20% position, fast trailing exit. A fallback buy
-guarantees at least one filled trade. Integer pBTC mirror ledger.
+an equity lockout; single 20% position, fast trailing exit. A late dip
+fallback buys only on a confirmed dip. Integer pBTC mirror ledger.
 """
 import sys
 import json
@@ -178,10 +178,10 @@ def main():
                     if action["action"] == "buy":
                         st.tranches += 1
         else:
-            # Fallback eligibility buy.
+            # Late dip fallback (no forced buy).
             if asset == "ETH" and not ever_ordered:
-                if step >= 256 or (step >= 240 and len(st.closes) >= 72
-                                   and close_px <= 0.99 * max(st.closes[-72:])):
+                if (step >= 240 and len(st.closes) >= 72
+                        and close_px <= 0.99 * max(st.closes[-72:])):
                     action = place_buy(20)
                     if action["action"] == "buy":
                         st.owner = "A"

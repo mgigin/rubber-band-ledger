@@ -33,7 +33,7 @@ for that asset, orders fill at the next candle open, fees are 0.3% per side.
 
 - A position belongs to the sleeve that opened it; the other sleeve does
   not add to or exit it.
-- Fallback: if no order has ever been placed by step 240, buy 20% ETH on a
-  dip of at least 1% from its 72-candle high, forced at step 256, so the
-  entry always has at least one filled trade.
+- Fallback: if no order has ever been placed, from step 240 buy 20% ETH
+  only on a dip of at least 1% from its 72-candle high. There is no forced
+  buy at any step.
 - Deterministic: identical input lines produce identical output lines.
